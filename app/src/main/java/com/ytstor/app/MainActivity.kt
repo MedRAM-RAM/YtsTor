@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -42,7 +41,7 @@ private val Soft = Color(0xFFAAA8B4)
                 }
             }
         }) { padding ->
-            Column(Modifier.fillMaxSize().background(In).padding(padding)) {
+            Column(Modifier.fillMaxSize().background(Ink).padding(padding)) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
                     Column { Text("YTSTOR", color = Accent, fontSize = 19.sp, fontWeight = FontWeight.ExtraBold); Text(if(settings) "الإعدادات" else "مكتبتك، بطريقتك", color = Soft, fontSize = 11.sp) }
                     IconButton(onClick = { settings = true }) { Icon(Icons.Default.Tune, "الإعدادات", tint = Soft) }
@@ -80,7 +79,6 @@ private val Soft = Color(0xFFAAA8B4)
 }
 
 @Composable private fun SettingsScreen() {
-    var selected by remember { mutableStateOf("عام") }
     var theme by remember { mutableStateOf("داكن") }
     var subtitles by remember { mutableStateOf(true) }
     var autoplay by remember { mutableStateOf(false) }
@@ -91,7 +89,7 @@ private val Soft = Color(0xFFAAA8B4)
             Text("أضف إضافة Stremio", fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
             Text("الصق رابط manifest.json صالحاً. سيُحفظ محلياً على جهازك.", color = Soft, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
             OutlinedTextField(addonUrl, { addonUrl = it }, modifier = Modifier.fillMaxWidth().padding(top = 8.dp), placeholder = { Text("https://…/manifest.json") }, singleLine = true, colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = Accent, unfocusedBorderColor = Color(0xFF3A3942)))
-            Button(onClick = { /* Rust add-on service is wired in the core module scaffold. */ }, modifier = Modifier.padding(top = 8.dp), colors = ButtonDefaults.buttonColors(containerColor = Accent)) { Text("تحقق وأضف") }
+            Button(onClick = { /* Pending: validate and persist through the Rust add-on service. */ }, modifier = Modifier.padding(top = 8.dp), colors = ButtonDefaults.buttonColors(containerColor = Accent)) { Text("تحقق وأضف") }
             HorizontalDivider(Modifier.padding(vertical = 10.dp), color = Color(0xFF36353D))
             SettingRow("إدارة إضافاتي", "تفعيل وتعطيل وإزالة الإضافات") { Icon(Icons.Default.ChevronLeft, null, tint = Soft) }
         } }
