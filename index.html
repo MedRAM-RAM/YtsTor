@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#101014" />
+  <meta name="description" content="واجهة عربية لإدارة إضافات Stremio واستعراض المحتوى وتشغيل المصادر المتاحة." />
+  <title>YTSTOR — مكتبة البث</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#home" aria-label="YTSTOR"><span class="brand-mark">Y</span><span>YTSTOR<small>STREAMING HUB</small></span></a>
+      <div class="side-label">القائمة الرئيسية</div>
+      <nav class="nav" aria-label="التنقل"><button class="nav-item active" data-view="home"><span>⌂</span>الرئيسية</button><button class="nav-item" data-view="discover"><span>◉</span>استكشف الإضافات</button><button class="nav-item" data-view="library"><span>▤</span>إضافاتي <b id="addon-count">0</b></button></nav>
+      <div class="side-label addons-label">إضافاتك <button id="side-add" class="plus" title="إضافة جديدة">＋</button></div>
+      <div id="sidebar-addons" class="sidebar-addons"><div class="empty-side">أضف أول إضافة لتبدأ</div></div>
+      <div class="sidebar-bottom"><div class="secure-icon">◈</div><div><b>خصوصيتك أولاً</b><small>إضافاتك محفوظة على جهازك</small></div></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><div class="breadcrumbs">YTSTOR <span>/</span> <b id="crumb">الرئيسية</b></div><div class="top-actions"><span class="status-dot"></span><span class="status-text">جاهز للاستكشاف</span><button class="avatar" aria-label="الإعدادات">YT</button></div></header>
+      <section id="view-home" class="view active">
+        <div class="hero"><div class="hero-copy"><span class="eyebrow"><i></i> عالمك الترفيهي في مكان واحد</span><h1>كل ما تحب،<br><em>بطريقتك.</em></h1><p>أضف إضافات Stremio المفضلة، استكشف مكتباتها وشغّل مصادر المشاهدة من واجهة واحدة.</p><div class="hero-actions"><button class="btn-primary" data-open-add>＋ أضف إضافة</button><button class="btn-ghost" data-view="discover">استكشف الإضافات <span>←</span></button></div></div><div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="art-play">▶</div><div class="art-card card-one">✦ <span>اكتشف</span></div><div class="art-card card-two">◉ <span>شاهد</span></div><div class="art-glow"></div></div><div class="hero-index">01 <span>/</span> 03</div></div>
+        <div class="section-heading"><div><span class="section-kicker">ابدأ رحلتك</span><h2>بوابتك إلى عالم المحتوى</h2></div><button class="text-link" data-view="discover">عرض الكل <span>←</span></button></div>
+        <div class="feature-grid"><button class="feature-card" data-open-add><span class="feature-icon purple">＋</span><span class="feature-tag">الخطوة 01</span><h3>أضف إضافاتك</h3><p>أدخل رابط manifest لإضافة Stremio أو استخدم رابط التثبيت.</p><span class="feature-arrow">←</span></button><button class="feature-card" data-view="discover"><span class="feature-icon orange">⌕</span><span class="feature-tag">الخطوة 02</span><h3>استكشف المكتبات</h3><p>تصفح الكتالوجات التي توفرها إضافاتك وابحث عن محتوى جديد.</p><span class="feature-arrow">←</span></button><button class="feature-card" data-view="library"><span class="feature-icon green">▶</span><span class="feature-tag">الخطوة 03</span><h3>شاهد ما تحب</h3><p>اختر عنواناً لعرض مصادر البث المتاحة وتشغيلها في المشغل.</p><span class="feature-arrow">←</span></button></div>
+        <div class="notice"><span>ⓘ</span><p><b>ملاحظة:</b> يوفر هذا التطبيق واجهة لإضافات Stremio التي تختارها. توفر المحتوى وتشغيله يعتمدان على الإضافة ومصادرها، ولا يستضيف التطبيق أي محتوى.</p></div>
+      </section>
+      <section id="view-discover" class="view"><div class="page-intro"><span class="section-kicker">استكشف</span><h1>مكتبة الإضافات</h1><p>أضف إضافات Stremio المتوافقة لاستعراض كتالوجاتها.</p></div><div class="toolbar"><div class="searchbox"><span>⌕</span><input id="catalog-search" placeholder="ابحث في العناوين..." aria-label="ابحث في العناوين" /></div><button class="btn-primary" data-open-add>＋ إضافة جديدة</button></div><div id="catalogs" class="catalogs"><div class="blank-state"><span class="blank-icon">◉</span><h3>مكتبتك بانتظارك</h3><p>لا توجد كتالوجات بعد. أضف إضافة Stremio لعرض محتواها هنا.</p><button class="btn-primary" data-open-add>＋ أضف إضافة الآن</button></div></div></section>
+      <section id="view-library" class="view"><div class="page-intro"><span class="section-kicker">إدارة الإضافات</span><h1>إضافاتي</h1><p>الإضافات المحفوظة على هذا الجهاز وإعداداتها.</p></div><div class="toolbar"><div class="library-summary"><span class="summary-icon">▤</span><span><b id="library-total">0 إضافة</b><small>إدارة روابط الإضافات المثبتة</small></span></div><button class="btn-primary" data-open-add>＋ إضافة جديدة</button></div><div id="library-list" class="library-list"></div></section>
+      <footer class="footer"><span>YTSTOR <i>•</i> واجهتك لمكتبة Stremio</span><span>محتوى الإضافات تابع لمطوريها ومصادرها</span></footer>
+    </main>
+  </div>
+  <dialog id="add-dialog" class="dialog"><form id="addon-form"><button type="button" class="close-dialog" data-close aria-label="إغلاق">×</button><span class="modal-kicker">تخصيص مكتبتك</span><h2>أضف إضافة جديدة</h2><p class="modal-desc">الصق رابط manifest.json لإضافة Stremio. ستُحفظ الإضافة محلياً على هذا الجهاز.</p><label for="addon-url">رابط الإضافة <span>*</span></label><input id="addon-url" type="url" placeholder="https://example.com/manifest.json" required autocomplete="url" /><small class="field-help">يدعم روابط manifest.json وروابط التثبيت stremio://</small><label for="addon-name">اسم مخصص <span class="optional">اختياري</span></label><input id="addon-name" type="text" placeholder="مثال: مكتبتي المفضلة" maxlength="60" /><div id="form-error" class="form-error" role="alert"></div><div class="modal-actions"><button type="button" class="btn-ghost dark" data-close>إلغاء</button><button class="btn-primary" type="submit"><span id="submit-label">تحقق وأضف الإضافة</span></button></div></form></dialog>
+  <dialog id="streams-dialog" class="dialog streams-dialog"><button type="button" class="close-dialog" data-close aria-label="إغلاق">×</button><span class="modal-kicker">المصادر المتاحة</span><h2 id="streams-title">اختر مصدراً</h2><div id="stream-list" class="stream-list"></div></dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
