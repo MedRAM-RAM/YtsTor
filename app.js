@@ -74,14 +74,12 @@
     const addon = addons[meta.ai]; if (!addon) return;
     $('#streams-title').textContent = meta.name; $('#stream-list').innerHTML = '<div class="meta">جارٍ البحث عن المصادر…</div>'; streamsDialog.showModal();
     const streamAddons = addons.filter(a => a.manifest?.resources?.some(r => r.name === 'stream' || (Array.isArray(r) && r.includes('stream'))));
-    // Request stream results from each installed stream-capable add-on using its declared resource URL.
+    // Stream-capable add-ons use /stream/{type}/{id}.json; honor any declared type constraints.
     const results = await Promise.allSettled(streamAddons.map(async a => {
       const base = a.url; const manifest = a.manifest;
-      const resource = (manifest.resources || []).find(r => r.name === 'stream');
-      let path = `stream/${encodeURIComponent(meta.type)}/${encodeURIComponent(meta.id)}.json`;
-      if (resource && typeof resource === 'object' && resource.name === 'stream' && Array.isArray(resource.types) && !resource.types.includes(meta.type)) return [];
-      // Stremio stream resource URL follows /stream/{type}/{id}.json; parameterized manifests may use placeholders.
-      if (manifest.behaviorHints?.configurable && false) return [];
+      const resource = (manifest.resources || []).find(r => (typeof r === 'object' ? r.name : r) === 'stream');
+      if (resource && typeof resource === 'object' && Array.isArray(resource.types) && !resource.types.includes(meta.type)) return [];
+      const path = `stream/${encodeURIComponent(meta.type)}/${encodeURIComponent(meta.id)}.json`;
       const response = await fetch(new URL(path, base), {headers:{Accept:'application/json'}});
       if (!response.ok) throw new Error('stream unavailable'); const json = await response.json();
       return (json.streams || []).map(s => ({...s, source:a.name}));
